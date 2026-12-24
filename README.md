@@ -1,5 +1,7 @@
 # 01–04 · Треугольник по сторонам и углам
 
+**[Разбор кода по строкам и вопросы на защите](DEFENSE.md)**
+
 [Скачать ZIP](https://github.com/R1GO0/pm01-practice/archive/refs/heads/task-01-04.zip) · [Разбор в PDF](01-04.pdf) · [Читать разбор](guide.md) · [Все задания](https://github.com/R1GO0/pm01-practice)
 
 Распакуй архив целиком. Открой [Geometry.sln](Geometry.sln) в Visual Studio и нажми F5 или запусти [start.cmd](start.cmd). Нужны Windows и .NET 8 SDK с поддержкой Windows Forms.
