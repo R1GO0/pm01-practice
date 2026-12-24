@@ -4,7 +4,27 @@
 
 В методичке для специальности 09.02.07 варианты 1–34 объединены в девять групп. Здесь решены все приведённые примеры, включая три задачи по UML и отдельное задание МДК 01.04. Точных условий каждого из 34 билетов в исходнике нет. Flutter добавлен для самостоятельной практики.
 
-## Как начать за минуту
+## Скачать одно задание
+
+Выбери свой диапазон и нажми **Скачать ZIP**. Внутри только выбранный пример, его PDF с объяснениями и инструкция. Вход в GitHub не нужен.
+
+| Варианты | Задание | Архив | Что открыть |
+| --- | --- | --- | --- |
+| **1–4** | [Треугольник по сторонам и углам](https://github.com/R1GO0/pm01-practice/tree/task-01-04) | [**Скачать ZIP**](https://github.com/R1GO0/pm01-practice/archive/refs/heads/task-01-04.zip) | `Geometry.sln` |
+| **5–8** | [Среднее чисел, кратных k](https://github.com/R1GO0/pm01-practice/tree/task-05-08) | [**Скачать ZIP**](https://github.com/R1GO0/pm01-practice/archive/refs/heads/task-05-08.zip) | `Average.sln` |
+| **9–12** | [Три диаграммы UML](https://github.com/R1GO0/pm01-practice/tree/task-09-12) | [**Скачать ZIP**](https://github.com/R1GO0/pm01-practice/archive/refs/heads/task-09-12.zip) | `UML.vsdx` |
+| **13–16** | [Цилиндры из файла](https://github.com/R1GO0/pm01-practice/tree/task-13-16) | [**Скачать ZIP**](https://github.com/R1GO0/pm01-practice/archive/refs/heads/task-13-16.zip) | `Cylinder.sln` |
+| **17–20** | [Класс для обработки строк](https://github.com/R1GO0/pm01-practice/tree/task-17-20) | [**Скачать ZIP**](https://github.com/R1GO0/pm01-practice/archive/refs/heads/task-17-20.zip) | `Strings.sln` |
+| **21–24** | [Формула Герона и тесты по путям](https://github.com/R1GO0/pm01-practice/tree/task-21-24) | [**Скачать ZIP**](https://github.com/R1GO0/pm01-practice/archive/refs/heads/task-21-24.zip) | `Triangle.sln` |
+| **25–28** | [Кусочная функция и MSTest](https://github.com/R1GO0/pm01-practice/tree/task-25-28) | [**Скачать ZIP**](https://github.com/R1GO0/pm01-practice/archive/refs/heads/task-25-28.zip) | `Piecewise.sln` |
+| **29–32** | [Логарифм рядом и протокол испытаний](https://github.com/R1GO0/pm01-practice/tree/task-29-32) | [**Скачать ZIP**](https://github.com/R1GO0/pm01-practice/archive/refs/heads/task-29-32.zip) | `Logarithm.sln` |
+| **33–34** | [Делегат и два наблюдателя](https://github.com/R1GO0/pm01-practice/tree/task-33-34) | [**Скачать ZIP**](https://github.com/R1GO0/pm01-practice/archive/refs/heads/task-33-34.zip) | `Notifications.sln` |
+| **МДК 01.04** | [Поиск файла на C++](https://github.com/R1GO0/pm01-practice/tree/task-cpp) | [**Скачать ZIP**](https://github.com/R1GO0/pm01-practice/archive/refs/heads/task-cpp.zip) | `build.cmd` |
+| **Дополнение** | [Flutter · 8 упражнений](https://github.com/R1GO0/pm01-practice/tree/task-flutter) | [**Скачать ZIP**](https://github.com/R1GO0/pm01-practice/archive/refs/heads/task-flutter.zip) | `README.md` |
+
+Распакуй архив целиком. В проектах C# можно запустить `start.cmd` или открыть файл `.sln` в Visual Studio и нажать F5. Для 25–28 выбери запускаемый проект **Desktop**. В 9–12 схемы можно посмотреть и без Visio, в архиве есть PDF и PNG.
+
+## Как запустить общий проект
 
 1. Скачай ZIP и **распакуй целиком** в короткий путь, например `C:\Study\PM01`. Из окна архива проекты запускать не стоит.
 2. Открой [PDF](docs/PM01.pdf). На первой странице нажми на строку своего диапазона. Попробуй решить контрольный пример самостоятельно.
