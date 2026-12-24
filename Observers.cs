@@ -38,7 +38,7 @@ public class Form1 : Form
 
 public class Form2 : Form
 {
-    public Label Output = new() { Text = "Жду события", Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleCenter };
+    public Label Output = new() { Text = "Жду события", Dock = DockStyle.Fill };
     public Form2()
     {
         Text = "Наблюдатель 1";
@@ -51,7 +51,7 @@ public class Form2 : Form
 
 public class Form3 : Form
 {
-    public Label Output = new() { Text = "Пока нет сообщений", Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleCenter };
+    public Label Output = new() { Text = "Пока нет сообщений", Dock = DockStyle.Fill };
     public Form3()
     {
         Text = "Наблюдатель 2";
