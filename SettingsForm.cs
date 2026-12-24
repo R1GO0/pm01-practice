@@ -3,8 +3,8 @@ namespace Guess;
 public sealed class SettingsForm : Form
 {
     readonly ComboBox sizes = new() { DropDownStyle = ComboBoxStyle.DropDownList,
-        AccessibleName = "Масштаб", Width = 224 };
-    readonly Button swatch = new() { AutoSize = true, Text = "Выбрать цвет…", Width = 224 };
+        AccessibleName = "Масштаб" };
+    readonly Button swatch = new() { AutoSize = true, Text = "Выбрать цвет…" };
     public int ScaleIndex { get => sizes.SelectedIndex; set => sizes.SelectedIndex = value; }
     public Color ChosenColor
     {
@@ -19,13 +19,12 @@ public sealed class SettingsForm : Form
     public SettingsForm(Color color, int index)
     {
         Text = "Настройки игры";
-        Font = new Font("Segoe UI", 11);
         StartPosition = FormStartPosition.CenterParent;
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = MinimizeBox = false;
         AutoSize = true;
         AutoSizeMode = AutoSizeMode.GrowAndShrink;
-        var panel = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, Padding = new Padding(16),
+        var panel = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown,
             AutoSize = true, WrapContents = false, AutoSizeMode = AutoSizeMode.GrowAndShrink };
         sizes.Items.AddRange(["Мелкий", "Средний", "Крупный"]);
         ScaleIndex = index;
