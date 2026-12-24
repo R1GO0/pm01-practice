@@ -113,135 +113,129 @@ p — полупериметр. Все слагаемые типа double, по�
 
 Двоеточие задаёт наследование от Form. Поэтому есть Controls, AcceptButton и события окна. Поля readonly хранят ссылки на те же элементы при каждом клике. Менять a.Text разрешено, заменить поле a новым TextBox после конструктора нельзя.
 
-### Строки 12–18
+### Строки 12–17
 
 ~~~text
  12      public Form1()
  14          Text = "Площадь треугольника по трём сторонам";
- 15          Font = new Font("Segoe UI", 11);
- 16          ClientSize = new Size(520, 360);
- 17          MinimumSize = new Size(420, 356);
- 18          StartPosition = FormStartPosition.CenterScreen;
+ 15          ClientSize = new Size(520, 360);
+ 16          MinimumSize = new Size(420, 356);
+ 17          StartPosition = FormStartPosition.CenterScreen;
 ~~~
 
 Конструктор создаёт интерфейс один раз при new Form1(). ClientSize задаёт рабочую область, MinimumSize ограничивает всё окно. Здесь вычислений ещё нет.
 
-### Строки 19–26
+### Строки 18–25
 
 ~~~text
- 19          var grid = new TableLayoutPanel
- 21              ColumnCount = 2, RowCount = 6, Dock = DockStyle.Fill,
- 22              Padding = new Padding(20), AutoScroll = true
- 24          grid.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
- 25          grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
- 26          Controls.Add(grid);
+ 18          var grid = new TableLayoutPanel
+ 20              ColumnCount = 2, RowCount = 6, Dock = DockStyle.Fill,
+ 21              AutoScroll = true
+ 23          grid.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+ 24          grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+ 25          Controls.Add(grid);
 ~~~
 
 Таблица занимает доступную площадь. Первый столбец подстраивается под подписи, второй получает 100% оставшегося места. AutoScroll даёт доступ к содержимому при нехватке места.
 
-### Строки 27–33
+### Строки 26–31
 
 ~~~text
- 27          var title = new Label { Text = "Формула Герона", AutoSize = true,
- 28              Font = new Font("Segoe UI", 15), Margin = new Padding(4, 0, 4, 12) };
- 29          grid.Controls.Add(title, 0, 0);
- 30          grid.SetColumnSpan(title, 2);
- 31          AddField(a, "Сторона a", 1);
- 32          AddField(b, "Сторона b", 2);
- 33          AddField(c, "Сторона c", 3);
+ 26          var title = new Label { Text = "Формула Герона", AutoSize = true };
+ 27          grid.Controls.Add(title, 0, 0);
+ 28          grid.SetColumnSpan(title, 2);
+ 29          AddField(a, "Сторона a", 1);
+ 30          AddField(b, "Сторона b", 2);
+ 31          AddField(c, "Сторона c", 3);
 ~~~
 
 Нумерация с нуля. Заголовок начинается в столбце 0, строке 0. SetColumnSpan растягивает его на обе колонки. Три вызова AddField передают уже созданные поля и разные номера строк.
 
-### Строки 34–41
+### Строки 32–38
 
 ~~~text
- 34          var button = new Button { Text = "Вычислить площадь", AutoSize = true,
- 35              Padding = new Padding(12, 4, 12, 4), Margin = new Padding(4, 12, 4, 12) };
- 36          button.Click += Calculate;
- 37          grid.Controls.Add(button, 1, 4);
- 38          AcceptButton = button;
- 39          grid.Controls.Add(answer, 0, 5);
- 40          grid.SetColumnSpan(answer, 2);
+ 32          var button = new Button { Text = "Вычислить площадь", AutoSize = true };
+ 33          button.Click += Calculate;
+ 34          grid.Controls.Add(button, 1, 4);
+ 35          AcceptButton = button;
+ 36          grid.Controls.Add(answer, 0, 5);
+ 37          grid.SetColumnSpan(answer, 2);
 ~~~
 
 Подписка += передаёт ссылку на Calculate. Скобки означали бы немедленный вызов, а нужен вызов позже, по событию. AcceptButton связывает Enter с той же кнопкой. Ответ занимает последнюю строку.
 
-### Строки 42–46
+### Строки 39–42
 
 ~~~text
- 42          void AddField(TextBox input, string name, int row)
- 44              input.AccessibleName = name;
- 45              input.Dock = DockStyle.Fill;
- 46              input.Margin = new Padding(4, 6, 4, 6);
+ 39          void AddField(TextBox input, string name, int row)
+ 41              input.AccessibleName = name;
+ 42              input.Dock = DockStyle.Fill;
 ~~~
 
 AddField — локальная функция конструктора. Она видит grid из внешней области и получает ссылку на конкретное поле. AccessibleName здесь служит ещё и именем в тексте ошибки.
 
-### Строки 47–53
+### Строки 43–49
 
 ~~~text
- 47              input.TextChanged += (_, _) => answer.Text = "";
- 48              grid.Controls.Add(new Label { Text = name, AutoSize = true, Anchor = AnchorStyles.Left }, 0, row);
- 49              grid.Controls.Add(input, 1, row);
- 53      // Шаг 1. Ввод с точкой или запятой.
+ 43              input.TextChanged += (_, _) => answer.Text = "";
+ 44              grid.Controls.Add(new Label { Text = name, AutoSize = true, Anchor = AnchorStyles.Left }, 0, row);
+ 45              grid.Controls.Add(input, 1, row);
+ 49      // Шаг 1. Ввод с точкой или запятой.
 ~~~
 
 Оба _ означают неиспользуемые параметры события. После правки поля стираем старую площадь. Без подписки после изменения 5 на 50 оставался бы убедительный, но устаревший результат.
 
-### Строки 54–55
+### Строки 50–51
 
 ~~~text
- 54      static double Read(TextBox field)
+ 50      static double Read(TextBox field)
 ~~~
 
 Read принимает TextBox, чтобы можно было вернуть фокус именно ошибочному полю. Replace создаёт строку с точкой и не переписывает текст на экране.
 
-### Строки 56–57
+### Строки 52–53
 
 ~~~text
- 56          if (double.TryParse(field.Text.Replace(',', '.'), NumberStyles.Float,
- 57              CultureInfo.InvariantCulture, out double value)) return value;
+ 52          if (double.TryParse(field.Text.Replace(',', '.'), NumberStyles.Float,
+ 53              CultureInfo.InvariantCulture, out double value)) return value;
 ~~~
 
 TryParse возвращает признак успеха, а само число записывает через out. NumberStyles.Float допускает знак и экспоненту, InvariantCulture фиксирует точку. Поэтому 3,2 и 3.2 дают одно значение. Два разделителя не пройдут.
 
-### Строки 58–62
+### Строки 54–58
 
 ~~~text
- 58          field.Focus();
- 59          field.SelectAll();
- 60          throw new FormatException($"Не удалось прочитать число в поле «{field.AccessibleName}».");
+ 54          field.Focus();
+ 55          field.SelectAll();
+ 56          throw new FormatException($"Не удалось прочитать число в поле «{field.AccessibleName}».");
 ~~~
 
 При неудаче Focus возвращает курсор, SelectAll выделяет содержимое для замены. Исключение не даёт использовать ноль, который TryParse записывает при неудаче.
 
-### Строки 63–67
+### Строки 59–63
 
 ~~~text
- 63      void Calculate(object? sender, EventArgs e)
- 65          try
- 67              // Шаги 2–6 описаны в Triangles.cs.
+ 59      void Calculate(object? sender, EventArgs e)
+ 61          try
+ 63              // Шаги 2–6 описаны в Triangles.cs.
 ~~~
 
 object? допускает отсутствие отправителя. EventArgs соответствует типу Click. Здесь данные берутся из полей формы, поэтому sender и e не нужны.
 
-### Строки 68–71
+### Строки 64–66
 
 ~~~text
- 68              double area = Triangles.Heron(Read(a), Read(b), Read(c));
- 69              answer.ForeColor = Color.FromArgb(16, 94, 114);
- 70              answer.Text = $"Площадь S = {area:F2}";
+ 64              double area = Triangles.Heron(Read(a), Read(b), Read(c));
+ 65              answer.Text = $"Площадь S = {area:F2}";
 ~~~
 
 Аргументы вычисляются слева направо. При вводе 3, «abc», 5 вызов Read(b) прервётся, Read(c) и Heron не выполнятся. F2 округляет только видимый ответ до двух знаков.
 
-### Строки 72–78
+### Строки 67–72
 
 ~~~text
- 72          catch (Exception ex) when (ex is FormatException or ArgumentException)
- 74              answer.ForeColor = Color.DarkRed;
- 75              answer.Text = ex.Message;
+ 67          catch (Exception ex) when (ex is FormatException or ArgumentException)
+ 69              answer.Text = ex.Message;
 ~~~
 
 when ограничивает перехват ожидаемыми ошибками текста и геометрии. Неожиданная ошибка программы продолжит распространяться. ex.Message берётся из конкретного throw.
