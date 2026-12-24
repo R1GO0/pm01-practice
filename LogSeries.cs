@@ -28,6 +28,6 @@ public static class LogSeries
                 return (sum, Math.Log(x), k + 1);
             term = next;
         }
-        throw new ArgumentException("Превышен лимит в 5 млн членов. Увеличьте ε.");
+        throw new ArgumentException("Превышен лимит в 5 млн членов. Увеличьте epsilon.");
     }
 }
