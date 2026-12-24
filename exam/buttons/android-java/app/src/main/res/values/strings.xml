@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Четыре кнопки</string>
+    <string name="button1">Btn1</string>
+    <string name="button2">Btn2</string>
+    <string name="button3">Btn3</string>
+    <string name="button4">Btn4</string>
+    <string name="stars">***</string>
+</resources>

@@ -1,8 +1,12 @@
 # ПМ.01 · Подготовка к квалификационному экзамену
 
-[Скачать весь проект ZIP](https://github.com/R1GO0/pm01-practice/archive/refs/heads/main.zip) · [Открыть разбор в PDF](docs/PM01.pdf) · [Читать на GitHub](docs/guide.md) · [Скачать схемы Visio](docs/UML.vsdx)
+[Скачать все материалы ZIP](https://github.com/R1GO0/pm01-practice/archive/refs/heads/main.zip) · [Открыть разбор в PDF](docs/PM01.pdf) · [Читать на GitHub](docs/guide.md) · [Скачать схемы Visio](docs/UML.vsdx)
 
-В методичке для специальности 09.02.07 варианты 1–34 объединены в девять групп. Здесь решены все приведённые примеры, включая три задачи по UML и отдельное задание МДК 01.04. Точных условий каждого из 34 билетов в исходнике нет. Flutter добавлен для самостоятельной практики.
+В первой методичке для специальности 09.02.07 варианты 1–34 объединены в девять групп. Здесь решены все приведённые примеры, включая три задачи по UML и отдельное задание МДК 01.04. Точных условий каждого из 34 билетов в исходнике нет. В папке mobile есть восемь дополнительных упражнений на Flutter.
+
+[Варианты 1–34](#скачать-одно-задание) · [Пример билета](#пример-билета) · [Мобильные проекты](#пять-мобильных-проектов) · [Системное программирование](#системное-программирование)
+
+[Скачать 23 новых задания одним ZIP](https://github.com/R1GO0/pm01-practice/archive/refs/heads/exam-all.zip) · [Открыть каталог новых решений](exam/README.md)
 
 ## Скачать одно задание
 
@@ -23,6 +27,56 @@
 | **Дополнение** | [Flutter · 8 упражнений](https://github.com/R1GO0/pm01-practice/tree/task-flutter) | [**Скачать ZIP**](https://github.com/R1GO0/pm01-practice/archive/refs/heads/task-flutter.zip) | `README.md` |
 
 Распакуй архив целиком. В проектах C# можно запустить `start.cmd` или открыть файл `.sln` в Visual Studio и нажать F5. Для 25–28 выбери запускаемый проект **Desktop**. В 9–12 схемы можно посмотреть и без Visio, в архиве есть PDF и PNG.
+
+## Как открыть новые задания
+
+В каждом задании есть исходники, объяснение алгоритма и контрольный пример в README.md. Распакуй ZIP целиком в короткую папку, например C:\Study. Нумерация системных примеров нужна для навигации и не обозначает номера билетов.
+
+- **C#** — открой Guess.sln в Visual Studio с .NET 8 и нажми F5. Для запуска из папки есть start.cmd.
+- **Мобильная разработка** — выбери одну папку. Для задания с ListView и EditText открой android-java в Android Studio. Для Flutter открой flutter и выполни команды «flutter pub get» и «flutter run -d windows». Для запуска на Android выбери подключённое устройство. Первая сборка может потребовать интернет. В методичках используется Java и XML. Уточни у преподавателя, принимается ли Flutter.
+- **C++** — открой Practice.sln в Visual Studio 2022 с компонентами C++ и Windows SDK. Запуск без отладки — Ctrl+F5. Оставь input.txt рядом с проектом, если он есть в архиве.
+
+## Пример билета
+
+Эти три задания составляют один пример билета. Конвертер должен показать 18, 7.2 и 25.2 км/ч при вводе 5, 2 и 7 м/с. В задаче с каналом файл передают два процесса, а родитель получает одно уведомление на локальный почтовый ящик. Так в решении ограничена рассылка.
+
+| МДК | Задание | Архив | Что открыть |
+| --- | --- | --- | --- |
+| 01.01 и 01.02 | [«Угадай число» за две минуты, модальные настройки](https://github.com/R1GO0/pm01-practice/tree/exam-guess) | [Скачать ZIP](https://github.com/R1GO0/pm01-practice/archive/refs/heads/exam-guess.zip) | Guess.sln |
+| 01.03 | [Скорость из м/с в км/ч, история и очистка](https://github.com/R1GO0/pm01-practice/tree/exam-speed) | [Скачать ZIP](https://github.com/R1GO0/pm01-practice/archive/refs/heads/exam-speed.zip) | android-java или flutter |
+| 01.04 | [Передача файла между двумя дочерними процессами](https://github.com/R1GO0/pm01-practice/tree/exam-pipe) | [Скачать ZIP](https://github.com/R1GO0/pm01-practice/archive/refs/heads/exam-pipe.zip) | Practice.sln |
+
+
+## Пять мобильных проектов
+
+| № | Задание | Архив | Что открыть |
+| --- | --- | --- | --- |
+| Проект 1 | [Четыре кнопки и общий обработчик нажатия](https://github.com/R1GO0/pm01-practice/tree/exam-buttons) | [Скачать ZIP](https://github.com/R1GO0/pm01-practice/archive/refs/heads/exam-buttons.zip) | android-java или flutter |
+| Проект 2 | [Добавление звёздочек и копирование текста](https://github.com/R1GO0/pm01-practice/tree/exam-copy) | [Скачать ZIP](https://github.com/R1GO0/pm01-practice/archive/refs/heads/exam-copy.zip) | android-java или flutter |
+| Проект 3 | [Изменение цветов текста и фона](https://github.com/R1GO0/pm01-practice/tree/exam-colors) | [Скачать ZIP](https://github.com/R1GO0/pm01-practice/archive/refs/heads/exam-colors.zip) | android-java или flutter |
+| Проект 4 | [Калькулятор, проверка ввода и отладка](https://github.com/R1GO0/pm01-practice/tree/exam-calc) | [Скачать ZIP](https://github.com/R1GO0/pm01-practice/archive/refs/heads/exam-calc.zip) | android-java или flutter |
+| Проект 5 | [Добавление, редактирование и удаление строк списка](https://github.com/R1GO0/pm01-practice/tree/exam-list) | [Скачать ZIP](https://github.com/R1GO0/pm01-practice/archive/refs/heads/exam-list.zip) | android-java или flutter |
+
+
+## Системное программирование
+
+| № | Задание | Архив | Что открыть |
+| --- | --- | --- | --- |
+| 1 | [Время работы Windows, память, диск и сведения о системе](https://github.com/R1GO0/pm01-practice/tree/exam-system) | [Скачать ZIP](https://github.com/R1GO0/pm01-practice/archive/refs/heads/exam-system.zip) | Practice.sln |
+| 2 | [Секундомер и диалоги MessageBox](https://github.com/R1GO0/pm01-practice/tree/exam-dialog) | [Скачать ZIP](https://github.com/R1GO0/pm01-practice/archive/refs/heads/exam-dialog.zip) | Practice.sln |
+| 3 | [Строки, регистр, кавычки, слова и палиндром](https://github.com/R1GO0/pm01-practice/tree/exam-strings) | [Скачать ZIP](https://github.com/R1GO0/pm01-practice/archive/refs/heads/exam-strings.zip) | Practice.sln |
+| 4 | [Массив через указатели и отклонение от среднего](https://github.com/R1GO0/pm01-practice/tree/exam-array) | [Скачать ZIP](https://github.com/R1GO0/pm01-practice/archive/refs/heads/exam-array.zip) | Practice.sln |
+| 5 | [Дублирование дескрипторов файла](https://github.com/R1GO0/pm01-practice/tree/exam-handles) | [Скачать ZIP](https://github.com/R1GO0/pm01-practice/archive/refs/heads/exam-handles.zip) | Practice.sln |
+| 6 | [CreateThread, событие, критическая секция и барьер](https://github.com/R1GO0/pm01-practice/tree/exam-threads) | [Скачать ZIP](https://github.com/R1GO0/pm01-practice/archive/refs/heads/exam-threads.zip) | Practice.sln |
+| 7 | [Производитель и потребитель, семафоры](https://github.com/R1GO0/pm01-practice/tree/exam-queue) | [Скачать ZIP](https://github.com/R1GO0/pm01-practice/archive/refs/heads/exam-queue.zip) | Practice.sln |
+| 8 | [Банковские операции и синхронизация потоков](https://github.com/R1GO0/pm01-practice/tree/exam-bank) | [Скачать ZIP](https://github.com/R1GO0/pm01-practice/archive/refs/heads/exam-bank.zip) | Practice.sln |
+| 9 | [Обедающие философы и блокировки](https://github.com/R1GO0/pm01-practice/tree/exam-philosophers) | [Скачать ZIP](https://github.com/R1GO0/pm01-practice/archive/refs/heads/exam-philosophers.zip) | Practice.sln |
+| 10 | [Параллельное вычисление интеграла](https://github.com/R1GO0/pm01-practice/tree/exam-integral) | [Скачать ZIP](https://github.com/R1GO0/pm01-practice/archive/refs/heads/exam-integral.zip) | Practice.sln |
+| 11 | [Параллельная сумма элементов массива](https://github.com/R1GO0/pm01-practice/tree/exam-sum) | [Скачать ZIP](https://github.com/R1GO0/pm01-practice/archive/refs/heads/exam-sum.zip) | Practice.sln |
+| 12 | [Конвейер из трёх потоков для обработки файла](https://github.com/R1GO0/pm01-practice/tree/exam-pipeline) | [Скачать ZIP](https://github.com/R1GO0/pm01-practice/archive/refs/heads/exam-pipeline.zip) | Practice.sln |
+| 13 | [Именованный канал и обмен запросом и ответом](https://github.com/R1GO0/pm01-practice/tree/exam-named) | [Скачать ZIP](https://github.com/R1GO0/pm01-practice/archive/refs/heads/exam-named.zip) | Practice.sln |
+| 14 | [Локальный почтовый ящик и журнал сообщений](https://github.com/R1GO0/pm01-practice/tree/exam-mailslot) | [Скачать ZIP](https://github.com/R1GO0/pm01-practice/archive/refs/heads/exam-mailslot.zip) | Practice.sln |
+| 15 | [Передача массива через канал и сортировка](https://github.com/R1GO0/pm01-practice/tree/exam-sort) | [Скачать ZIP](https://github.com/R1GO0/pm01-practice/archive/refs/heads/exam-sort.zip) | Practice.sln |
 
 ## Как запустить общий проект
 

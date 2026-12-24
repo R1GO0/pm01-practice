@@ -1,0 +1,14 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        android:id="@+id/page" android:orientation="vertical"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:padding="16dp" android:background="#F8FAFC">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:padding="8dp" android:layout_marginBottom="12dp" android:background="#F8FAFC"
+            android:text="@string/app_name" android:textSize="22sp" android:textColor="#16354B" />
+        <Button android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/button1" android:textAllCaps="false" android:minWidth="0dp" android:padding="4dp" android:id="@+id/b1"  />
+        <Button android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/button2" android:textAllCaps="false" android:minWidth="0dp" android:padding="4dp" android:id="@+id/b2"  />
+        <Button android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/button3" android:textAllCaps="false" android:minWidth="0dp" android:padding="4dp" android:id="@+id/b3"  />
+        <Button android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/button4" android:textAllCaps="false" android:minWidth="0dp" android:padding="4dp" android:id="@+id/b4"  />
+    </LinearLayout>
+</ScrollView>
