@@ -129,7 +129,7 @@ String solve(int id, String input) {
       return 'F(x) = ${fmt(value)}';
     case 7:
       final [x, eps] = numbers(input, 2);
-      require(x >= 1 && eps > 0 && eps < 1, 'Нужны x ≥ 1 и 0 < ε < 1');
+      require(x >= 1 && eps > 0 && eps < 1, 'Нужны x ≥ 1 и 0 < eps < 1');
       double y = x, factor = 1;
       while (y > 1.8) {
         y = sqrt(y);
@@ -144,7 +144,7 @@ String solve(int id, String input) {
           return 'Сумма = ${fmt(sum)}\nln(x) = ${fmt(log(x))}\nЧленов ряда = ${k + 1}';
         term = next;
       }
-      throw const FormatException('Задайте большее значение ε');
+      throw const FormatException('Задайте большее значение eps');
     default:
       throw ArgumentError.value(id);
   }

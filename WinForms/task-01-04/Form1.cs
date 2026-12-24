@@ -3,7 +3,7 @@ using PM01;
 
 public sealed class Form1 : Form
 {
-    readonly Label[] labels = [new() { Text = "Сторона a", AutoSize = true, Anchor = AnchorStyles.Left }, new() { Text = "Сторона b", AutoSize = true, Anchor = AnchorStyles.Left }, new() { Text = "Угол γ", AutoSize = true, Anchor = AnchorStyles.Left }];
+    readonly Label[] labels = [new() { Text = "Сторона a", AutoSize = true, Anchor = AnchorStyles.Left }, new() { Text = "Сторона b", AutoSize = true, Anchor = AnchorStyles.Left }, new() { Text = "Угол gamma", AutoSize = true, Anchor = AnchorStyles.Left }];
     readonly TextBox[] fields = [new() { Text = "3" }, new() { Text = "4" }, new() { Text = "90" }];
     readonly TextBox result = new() { Multiline = true, ReadOnly = true,
         AccessibleName = "Результат", ScrollBars = ScrollBars.Vertical };
@@ -36,7 +36,7 @@ public sealed class Form1 : Form
         mode.SelectedIndex = 0;
         mode.SelectedIndexChanged += (_, _) =>
         {
-            string[] names = mode.SelectedIndex == 0 ? ["Сторона a", "Сторона b", "Угол γ"] : ["Сторона c", "Угол α", "Угол β"];
+            string[] names = mode.SelectedIndex == 0 ? ["Сторона a", "Сторона b", "Угол gamma"] : ["Сторона c", "Угол alpha", "Угол beta"];
             string[] example = mode.SelectedIndex == 0 ? ["3", "4", "90"] : ["6", "60", "60"];
             for (int i = 0; i < fields.Length; i++)
             {

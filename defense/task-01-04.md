@@ -47,7 +47,7 @@ params принимает одну или две длины. Any ищет хот
  24      // 1–4, б. Сторона c соединяет вершины с углами alpha и beta.
 ~~~
 
-По теореме косинусов c² = a² + b² − 2ab cos γ. Корень возвращает длину. Для 3, 4 и 90° косинус почти ноль, c ≈ 5. Высота равна b sin γ, отсюда S = 6, P = 12.
+По теореме косинусов c² = a² + b² − 2ab cos gamma. Корень возвращает длину. Для 3, 4 и 90° косинус почти ноль, c ≈ 5. Высота равна b sin gamma, отсюда S = 6, P = 12.
 
 ### Строки 25–29
 
@@ -58,7 +58,7 @@ params принимает одну или две длины. Any ищет хот
  29              throw new ArgumentException("Нужны два положительных угла с суммой меньше 180°.");
 ~~~
 
-Во втором режиме известна сторона c между вершинами α и β. При сумме 180° для третьего угла осталось бы 0°, деление на его синус невозможно.
+Во втором режиме известна сторона c между вершинами alpha и beta. При сумме 180° для третьего угла осталось бы 0°, деление на его синус невозможно.
 
 ### Строки 30–35
 
@@ -69,7 +69,7 @@ params принимает одну или две длины. Any ищет хот
  33          return (a * b * Math.Sin(g) / 2, a + b + c);
 ~~~
 
-Сначала находим третий угол в градусах, потом переводим в радианы. По теореме синусов a/sin α = c/sin γ. В числителях перевод нужен отдельно. При c = 6 и двух углах по 60° все стороны равны 6, P = 18, S = 9√3.
+Сначала находим третий угол в градусах, потом переводим в радианы. По теореме синусов a/sin alpha = c/sin gamma. В числителях перевод нужен отдельно. При c = 6 и двух углах по 60° все стороны равны 6, P = 18, S = 9√3.
 
 ## Program.cs
 
@@ -102,7 +102,7 @@ Initialize настраивает приложение до создания о�
 
 ~~~text
   4  public sealed class Form1 : Form
-  6      readonly Label[] labels = [new() { Text = "Сторона a", AutoSize = true, Anchor = AnchorStyles.Left }, new() { Text = "Сторона b", AutoSize = true, Anchor = AnchorStyles.Left }, new() { Text = "Угол γ", AutoSize = true, Anchor = AnchorStyles.Left }];
+  6      readonly Label[] labels = [new() { Text = "Сторона a", AutoSize = true, Anchor = AnchorStyles.Left }, new() { Text = "Сторона b", AutoSize = true, Anchor = AnchorStyles.Left }, new() { Text = "Угол gamma", AutoSize = true, Anchor = AnchorStyles.Left }];
   7      readonly TextBox[] fields = [new() { Text = "3" }, new() { Text = "4" }, new() { Text = "90" }];
   8      readonly TextBox result = new() { Multiline = true, ReadOnly = true,
   9          AccessibleName = "Результат", ScrollBars = ScrollBars.Vertical };
@@ -151,7 +151,7 @@ Form1 наследует Form, sealed запрещает дальнейшее н
  35          mode.Items.AddRange(["Две стороны и угол между ними", "Сторона и два прилежащих угла"]);
  36          mode.SelectedIndex = 0;
  37          mode.SelectedIndexChanged += (_, _) =>
- 39              string[] names = mode.SelectedIndex == 0 ? ["Сторона a", "Сторона b", "Угол γ"] : ["Сторона c", "Угол α", "Угол β"];
+ 39              string[] names = mode.SelectedIndex == 0 ? ["Сторона a", "Сторона b", "Угол gamma"] : ["Сторона c", "Угол alpha", "Угол beta"];
  40              string[] example = mode.SelectedIndex == 0 ? ["3", "4", "90"] : ["6", "60", "60"];
  41              for (int i = 0; i < fields.Length; i++)
  43                  labels[i].Text = fields[i].AccessibleName = names[i];
@@ -224,4 +224,4 @@ Replace нормализует запятую в точку. TryParse возвр
 
 **Почему в двух методах одна формула площади?**
 
-После восстановления недостающих величин оба метода знают стороны a, b и заключённый между ними угол γ. Исходные данные разные, заключительный шаг одинаков.
+После восстановления недостающих величин оба метода знают стороны a, b и заключённый между ними угол gamma. Исходные данные разные, заключительный шаг одинаков.

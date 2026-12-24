@@ -194,7 +194,7 @@ require превращает невыполненное условие в Format
 129        return 'F(x) = ${fmt(value)}';
 130      case 7:
 131        final [x, eps] = numbers(input, 2);
-132        require(x >= 1 && eps > 0 && eps < 1, 'Нужны x ≥ 1 и 0 < ε < 1');
+132        require(x >= 1 && eps > 0 && eps < 1, 'Нужны x ≥ 1 и 0 < eps < 1');
 133        double y = x, factor = 1;
 134        while (y > 1.8) {
 135          y = sqrt(y);
@@ -214,7 +214,7 @@ require превращает невыполненное условие в Format
 143          if ((next - term).abs() < eps)
 144            return 'Сумма = ${fmt(sum)}\nln(x) = ${fmt(log(x))}\nЧленов ряда = ${k + 1}';
 145          term = next;
-147        throw const FormatException('Задайте большее значение ε');
+147        throw const FormatException('Задайте большее значение eps');
 148      default:
 149        throw ArgumentError.value(id);
 ~~~
