@@ -1,0 +1,16 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/page" android:orientation="vertical"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:padding="16dp" android:background="#F8FAFC">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:padding="8dp" android:layout_marginBottom="12dp" android:background="#F8FAFC"
+        android:text="@string/app_name" android:textSize="22sp" android:textColor="#16354B" />
+    <ListView android:id="@+id/items" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:choiceMode="singleChoice" />
+    <EditText android:id="@+id/value" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Новая строка" android:inputType="text" android:maxLength="48" android:singleLine="true" android:imeOptions="actionDone" android:minHeight="52dp" />
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <Button android:layout_width="0dp" android:layout_height="wrap_content" android:text="Add" android:textAllCaps="false" android:minWidth="0dp" android:padding="4dp" android:layout_weight="1" android:id="@+id/add" android:onClick="add"  />
+        <Button android:layout_width="0dp" android:layout_height="wrap_content" android:text="Edit" android:textAllCaps="false" android:minWidth="0dp" android:padding="4dp" android:layout_weight="1" android:id="@+id/edit" android:onClick="edit"  />
+        <Button android:layout_width="0dp" android:layout_height="wrap_content" android:text="Del" android:textAllCaps="false" android:minWidth="0dp" android:padding="4dp" android:layout_weight="1" android:id="@+id/delete" android:onClick="delete"  />
+        <Button android:layout_width="0dp" android:layout_height="wrap_content" android:text="Clear" android:textAllCaps="false" android:minWidth="0dp" android:padding="4dp" android:layout_weight="1" android:id="@+id/clear" android:onClick="clear"  />
+    </LinearLayout>
+</LinearLayout>
