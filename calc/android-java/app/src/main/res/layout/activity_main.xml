@@ -1,0 +1,21 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        android:id="@+id/page" android:orientation="vertical"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:padding="16dp" android:background="#F8FAFC">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:padding="8dp" android:layout_marginBottom="12dp" android:background="#F8FAFC"
+            android:text="@string/app_name" android:textSize="22sp" android:textColor="#16354B" />
+        <EditText android:id="@+id/a" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Первое число" android:inputType="numberSigned" android:maxLength="48" android:singleLine="true" android:imeOptions="actionDone" android:minHeight="52dp" />
+        <EditText android:id="@+id/b" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Второе число" android:inputType="numberSigned" android:maxLength="48" android:singleLine="true" android:imeOptions="actionDone" android:minHeight="52dp" />
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <Button android:layout_width="0dp" android:layout_height="wrap_content" android:text="+" android:textAllCaps="false" android:minWidth="0dp" android:padding="4dp" android:layout_weight="1" android:onClick="calculate"  />
+            <Button android:layout_width="0dp" android:layout_height="wrap_content" android:text="-" android:textAllCaps="false" android:minWidth="0dp" android:padding="4dp" android:layout_weight="1" android:onClick="calculate"  />
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <Button android:layout_width="0dp" android:layout_height="wrap_content" android:text="*" android:textAllCaps="false" android:minWidth="0dp" android:padding="4dp" android:layout_weight="1" android:onClick="calculate"  />
+            <Button android:layout_width="0dp" android:layout_height="wrap_content" android:text="/" android:textAllCaps="false" android:minWidth="0dp" android:padding="4dp" android:layout_weight="1" android:onClick="calculate"  />
+        </LinearLayout>
+        <TextView android:id="@+id/result" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Результат" android:textSize="20sp" android:textColor="#142F40" android:padding="14dp" android:layout_marginBottom="8dp" android:background="#E6EFF5" />
+    </LinearLayout>
+</ScrollView>
