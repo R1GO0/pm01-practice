@@ -9,7 +9,7 @@ public sealed class GameForm : Form
     readonly System.Windows.Forms.Timer timer = new() { Interval = 200 };
     readonly Label remaining = new() { AutoSize = true, AccessibleName = "Осталось времени" };
     readonly Label feedback = new() { AutoSize = true, AccessibleName = "Подсказка" };
-    readonly TextBox input = new() { AccessibleName = "Число от 1 до 100", MaxLength = 6, Width = 120 };
+    readonly TextBox input = new() { AccessibleName = "Число от 1 до 100", MaxLength = 6 };
     readonly Button check = new() { Text = "Проверить", AutoSize = true };
     readonly Button restart = new() { Text = "Новая игра", AutoSize = true };
     readonly Button settings = new() { Text = "Настройки", AutoSize = true };
@@ -22,7 +22,7 @@ public sealed class GameForm : Form
         StartPosition = FormStartPosition.CenterScreen;
         AutoScaleMode = AutoScaleMode.Dpi;
         var grid = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1,
-            Padding = new Padding(20), AutoScroll = true };
+            AutoScroll = true };
         Controls.Add(grid);
         var prompt = new Label { Text = "Какое число от 1 до 100 я загадал?", AutoSize = true };
         var line = new FlowLayoutPanel { AutoSize = true, Dock = DockStyle.Top };
@@ -31,7 +31,6 @@ public sealed class GameForm : Form
         actions.Controls.AddRange([restart, settings]);
         foreach (Control control in new Control[] { remaining, prompt, line, feedback, actions })
         {
-            control.Margin = new Padding(4, 4, 4, 8);
             grid.Controls.Add(control);
         }
         check.Click += (_, _) => GuessNumber();
@@ -40,7 +39,7 @@ public sealed class GameForm : Form
         timer.Tick += (_, _) => UpdateTime();
         Shown += (_, _) => StartRound();
         FormClosed += (_, _) => timer.Dispose();
-        ApplyAppearance(Color.AliceBlue, 1);
+        ClientSize = new Size(LogicalToDeviceUnits(520), LogicalToDeviceUnits(360));
     }
 
     void StartRound()
@@ -106,13 +105,13 @@ public sealed class GameForm : Form
     {
         scale = index;
         BackColor = color;
-        ForeColor = color.GetBrightness() < 0.52f ? Color.White : Color.FromArgb(22, 46, 65);
+        ForeColor = color.GetBrightness() < 0.52f ? Color.White : SystemColors.ControlText;
         foreach (var button in new[] { check, restart, settings })
         {
             button.UseVisualStyleBackColor = true;
             button.ForeColor = SystemColors.ControlText;
         }
-        Font = new Font("Segoe UI", 10 + 2 * scale);
+        Font = scale == 1 ? Control.DefaultFont : new Font(Control.DefaultFont.FontFamily, Control.DefaultFont.Size + 2 * (scale - 1));
         ClientSize = new Size(LogicalToDeviceUnits(440 + scale * 80), LogicalToDeviceUnits(312 + scale * 48));
     }
 
@@ -141,7 +140,7 @@ public sealed class GameForm : Form
                     ((Button)dialog.AcceptButton!).PerformClick();
                 }));
                 settings.PerformClick();
-                Require(scale == i && Font.Size == 10 + 2 * i && BackColor == Color.LightYellow);
+                Require(scale == i && Math.Abs(Font.Size - (Control.DefaultFont.Size + 2 * (i - 1))) < .01 && BackColor == Color.LightYellow);
             }
             BeginInvoke(new Action(() => {
                 var dialog = OwnedForms.OfType<SettingsForm>().Single();
