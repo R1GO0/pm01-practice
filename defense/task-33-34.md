@@ -72,7 +72,7 @@ Shown срабатывает после появления источника, �
 
 ~~~text
  39  public class Form2 : Form
- 41      public Label Output = new() { Text = "Жду события", Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleCenter };
+ 41      public Label Output = new() { Text = "Жду события", Dock = DockStyle.Fill };
  42      public Form2()
  44          Text = "Наблюдатель 1";
  45          StartPosition = FormStartPosition.Manual;
@@ -80,7 +80,7 @@ Shown срабатывает после появления источника, �
  47          Controls.Add(Output);
  49      public void See(object source) => Output.Text = $"Вижу событие № {((Form1)source).Count}";
  52  public class Form3 : Form
- 54      public Label Output = new() { Text = "Пока нет сообщений", Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleCenter };
+ 54      public Label Output = new() { Text = "Пока нет сообщений", Dock = DockStyle.Fill };
  55      public Form3()
  57          Text = "Наблюдатель 2";
  58          StartPosition = FormStartPosition.Manual;

@@ -104,123 +104,118 @@ Initialize настраивает приложение до создания о�
   4  public sealed class Form1 : Form
   6      readonly Label[] labels = [new() { Text = "Сторона a", AutoSize = true, Anchor = AnchorStyles.Left }, new() { Text = "Сторона b", AutoSize = true, Anchor = AnchorStyles.Left }, new() { Text = "Угол γ", AutoSize = true, Anchor = AnchorStyles.Left }];
   7      readonly TextBox[] fields = [new() { Text = "3" }, new() { Text = "4" }, new() { Text = "90" }];
-  8      readonly TextBox result = new() { Multiline = true, ReadOnly = true, BackColor = Color.White,
+  8      readonly TextBox result = new() { Multiline = true, ReadOnly = true,
   9          AccessibleName = "Результат", ScrollBars = ScrollBars.Vertical };
- 10      readonly Button run = new() { Text = "Вычислить", AutoSize = true, Padding = new Padding(12, 4, 12, 4) };
+ 10      readonly Button run = new() { Text = "Вычислить", AutoSize = true };
  11      readonly ComboBox mode = new() { DropDownStyle = ComboBoxStyle.DropDownList, AccessibleName = "Способ расчёта" };
 ~~~
 
 Form1 наследует Form, sealed запрещает дальнейшее наследование. Поля readonly фиксируют ссылки на элементы управления, их текст можно менять. Подпись и поле с одинаковым индексом относятся к одному аргументу. ReadOnly у результата запрещает ручное редактирование, но код может обновлять его.
 
-### Строки 12–24
+### Строки 12–23
 
 ~~~text
  13      public Form1()
  15          Text = "Треугольник по сторонам и углам";
- 16          Font = new Font("Segoe UI", 11);
- 17          ClientSize = new Size(640, 512);
- 18          MinimumSize = new Size(480, 368);
- 19          StartPosition = FormStartPosition.CenterScreen;
- 20          var grid = new TableLayoutPanel { ColumnCount = 2, Dock = DockStyle.Fill,
- 21              Padding = new Padding(20), AutoScroll = true };
- 22          grid.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
- 23          grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
- 24          Controls.Add(grid);
+ 16          ClientSize = new Size(640, 512);
+ 17          MinimumSize = new Size(480, 368);
+ 18          StartPosition = FormStartPosition.CenterScreen;
+ 19          var grid = new TableLayoutPanel { ColumnCount = 2, Dock = DockStyle.Fill,
+ 20              AutoScroll = true };
+ 21          grid.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+ 22          grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+ 23          Controls.Add(grid);
 ~~~
 
 Конструктор собирает окно один раз. ClientSize относится к рабочей области. DockStyle.Fill занимает выделенную область. Первая колонка подстраивается под подписи, вторая забирает оставшуюся ширину. Controls.Add подключает созданный объект к родительскому контейнеру.
 
-### Строки 25–36
+### Строки 24–34
 
 ~~~text
- 25          int row = 0;
- 26          void Row(Control control, bool fill = false)
- 28              grid.RowCount = row + 1;
- 29              grid.RowStyles.Add(fill ? new RowStyle(SizeType.Percent, 100) : new RowStyle(SizeType.AutoSize));
- 30              control.Dock = DockStyle.Fill;
- 31              control.Margin = new Padding(4, 4, 4, 8);
- 32              grid.Controls.Add(control, 0, row++);
- 33              grid.SetColumnSpan(control, 2);
- 35          Row(new Label { Text = "Треугольник по сторонам и углам", Font = new Font("Segoe UI", 15), AutoSize = true });
- 36          Row(new Label { Text = "Углы вводятся в градусах.", AutoSize = true });
+ 24          int row = 0;
+ 25          void Row(Control control, bool fill = false)
+ 27              grid.RowCount = row + 1;
+ 28              grid.RowStyles.Add(fill ? new RowStyle(SizeType.Percent, 100) : new RowStyle(SizeType.AutoSize));
+ 29              control.Dock = DockStyle.Fill;
+ 30              grid.Controls.Add(control, 0, row++);
+ 31              grid.SetColumnSpan(control, 2);
+ 33          Row(new Label { Text = "Треугольник по сторонам и углам", AutoSize = true });
+ 34          Row(new Label { Text = "Углы вводятся в градусах.", AutoSize = true });
 ~~~
 
 Локальная функция Row видит grid и row из конструктора. Необязательный fill управляет высотой. row++ передаёт текущий индекс и только затем увеличивает его. SetColumnSpan позволяет заголовку или результату занять обе колонки.
 
-### Строки 37–50
+### Строки 35–48
 
 ~~~text
- 37          mode.Items.AddRange(["Две стороны и угол между ними", "Сторона и два прилежащих угла"]);
- 38          mode.SelectedIndex = 0;
- 39          mode.SelectedIndexChanged += (_, _) =>
- 41              string[] names = mode.SelectedIndex == 0 ? ["Сторона a", "Сторона b", "Угол γ"] : ["Сторона c", "Угол α", "Угол β"];
- 42              string[] example = mode.SelectedIndex == 0 ? ["3", "4", "90"] : ["6", "60", "60"];
- 43              for (int i = 0; i < fields.Length; i++)
- 45                  labels[i].Text = fields[i].AccessibleName = names[i];
- 46                  fields[i].Text = example[i];
- 48              result.Clear();
- 50          Row(mode);
+ 35          mode.Items.AddRange(["Две стороны и угол между ними", "Сторона и два прилежащих угла"]);
+ 36          mode.SelectedIndex = 0;
+ 37          mode.SelectedIndexChanged += (_, _) =>
+ 39              string[] names = mode.SelectedIndex == 0 ? ["Сторона a", "Сторона b", "Угол γ"] : ["Сторона c", "Угол α", "Угол β"];
+ 40              string[] example = mode.SelectedIndex == 0 ? ["3", "4", "90"] : ["6", "60", "60"];
+ 41              for (int i = 0; i < fields.Length; i++)
+ 43                  labels[i].Text = fields[i].AccessibleName = names[i];
+ 44                  fields[i].Text = example[i];
+ 46              result.Clear();
+ 48          Row(mode);
 ~~~
 
 При смене режима меняются сразу подписи, доступные имена и примеры. Условный оператор выбирает один массив. Индексы остаются теми же, а смысл трёх значений меняется. Старый результат очищается.
 
-### Строки 51–64
+### Строки 49–61
 
 ~~~text
- 51          for (int i = 0; i < fields.Length; i++)
- 53              grid.RowCount = row + 1;
- 54              grid.RowStyles.Add(new RowStyle(SizeType.AutoSize));
- 55              fields[i].AccessibleName = labels[i].Text;
- 56              fields[i].Dock = DockStyle.Fill;
- 57              fields[i].Margin = new Padding(4, 6, 4, 6);
- 58              fields[i].TextChanged += (_, _) => result.Clear();
- 59              grid.Controls.Add(labels[i], 0, row);
- 60              grid.Controls.Add(fields[i], 1, row++);
- 62          var actions = new FlowLayoutPanel { AutoSize = true };
- 63          actions.Controls.Add(run);
+ 49          for (int i = 0; i < fields.Length; i++)
+ 51              grid.RowCount = row + 1;
+ 52              grid.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+ 53              fields[i].AccessibleName = labels[i].Text;
+ 54              fields[i].Dock = DockStyle.Fill;
+ 55              fields[i].TextChanged += (_, _) => result.Clear();
+ 56              grid.Controls.Add(labels[i], 0, row);
+ 57              grid.Controls.Add(fields[i], 1, row++);
+ 59          var actions = new FlowLayoutPanel { AutoSize = true };
+ 60          actions.Controls.Add(run);
 ~~~
 
 Цикл привязывает поля к строкам. TextChanged очищает старый результат. Два _ в лямбде означают, что отправитель и аргументы события не используются. Обработчик выполнится позже, при изменении текста.
 
-### Строки 65–70
+### Строки 62–67
 
 ~~~text
- 65          run.Click += Calculate;
- 66          AcceptButton = run;
- 67          Row(actions);
- 68          Row(result, true);
+ 62          run.Click += Calculate;
+ 63          AcceptButton = run;
+ 64          Row(actions);
+ 65          Row(result, true);
 ~~~
 
 Click += Calculate регистрирует метод без немедленного вызова. AcceptButton позволяет Enter запустить то же действие. Отдельно передавать значения при подписке не надо, обработчик прочитает их в момент нажатия.
 
-### Строки 71–78
+### Строки 68–75
 
 ~~~text
- 71      double Number(int index)
- 73          string input = fields[index].Text.Replace(',', '.');
- 74          if (double.TryParse(input, NumberStyles.Float, CultureInfo.InvariantCulture, out double value)
- 75              && double.IsFinite(value)) return value;
- 76          fields[index].Focus();
- 77          throw new FormatException($"Введите число в поле «{labels[index].Text}».");
+ 68      double Number(int index)
+ 70          string input = fields[index].Text.Replace(',', '.');
+ 71          if (double.TryParse(input, NumberStyles.Float, CultureInfo.InvariantCulture, out double value)
+ 72              && double.IsFinite(value)) return value;
+ 73          fields[index].Focus();
+ 74          throw new FormatException($"Введите число в поле «{labels[index].Text}».");
 ~~~
 
 Replace нормализует запятую в точку. TryParse возвращает признак успеха и через out записывает число. InvariantCulture делает чтение независимым от настроек компьютера. IsFinite исключает NaN и бесконечности. При ошибке Focus указывает проблемное поле, throw прерывает вычисление.
 
-### Строки 79–97
+### Строки 76–92
 
 ~~~text
- 79      void Calculate(object? sender, EventArgs e)
- 81          result.Clear();
- 82          result.ForeColor = Color.FromArgb(16, 94, 114);
- 83          try
- 85              var (s, p) = mode.SelectedIndex == 0
- 86                  ? Triangles.TwoSides(Number(0), Number(1), Number(2))
- 87                  : Triangles.TwoAngles(Number(0), Number(1), Number(2));
- 88              result.Text = $"Площадь S = {s:G10}\r\nПериметр P = {p:G10}";
- 90          catch (Exception ex) when (ex is ArithmeticException or FormatException or ArgumentException
- 91              or IOException or UnauthorizedAccessException or NotSupportedException)
- 93              result.ForeColor = Color.DarkRed;
- 94              result.Text = ex.Message;
+ 76      void Calculate(object? sender, EventArgs e)
+ 78          result.Clear();
+ 79          try
+ 81              var (s, p) = mode.SelectedIndex == 0
+ 82                  ? Triangles.TwoSides(Number(0), Number(1), Number(2))
+ 83                  : Triangles.TwoAngles(Number(0), Number(1), Number(2));
+ 84              result.Text = $"Площадь S = {s:G10}\r\nПериметр P = {p:G10}";
+ 86          catch (Exception ex) when (ex is ArithmeticException or FormatException or ArgumentException
+ 87              or IOException or UnauthorizedAccessException or NotSupportedException)
+ 89              result.Text = ex.Message;
 ~~~
 
 По индексу режима вызывается только один из двух методов. var (s,p) распаковывает пару в порядке возврата. G10 ограничивает число значащих цифр при показе. Фильтр catch с when обрабатывает перечисленные виды исключений. Неожиданные ошибки он пропускает дальше.

@@ -17,26 +17,23 @@ internal static class Program
 public sealed class PracticeForm : Form
 {
     readonly ComboBox menu = new() { DropDownStyle = ComboBoxStyle.DropDownList, AccessibleName = "Задание" };
-    readonly Label hint = new() { AutoSize = true, ForeColor = Color.FromArgb(65, 81, 98) };
+    readonly Label hint = new() { AutoSize = true };
     readonly TextBox[] fields = [new(), new(), new()];
     readonly Label[] labels = [new(), new(), new()];
-    readonly Button run = new() { AutoSize = true, BackColor = Color.FromArgb(17, 79, 120), ForeColor = Color.White, FlatStyle = FlatStyle.Flat };
+    readonly Button run = new() { AutoSize = true };
     readonly Button browse = new() { Text = "Выбрать файл…", AutoSize = true };
     readonly TextBox result = new() { Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical,
-        BackColor = Color.White, AccessibleName = "Результат", BorderStyle = BorderStyle.FixedSingle };
+        AccessibleName = "Результат" };
     int Mode => menu.SelectedIndex;
 
     public PracticeForm()
     {
         Text = "ПМ.01   /   Практика";
-        Font = new Font("Segoe UI", 11);
-        BackColor = Color.FromArgb(245, 248, 250);
-        ForeColor = Color.FromArgb(24, 42, 60);
         ClientSize = new Size(740, 592);
         MinimumSize = new Size(540, 536);
         StartPosition = FormStartPosition.CenterScreen;
         var grid = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2,
-            RowCount = 8, Padding = new Padding(24), AutoScroll = true };
+            RowCount = 8, AutoScroll = true };
         grid.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
         grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         for (int i = 0; i < 7; i++) grid.RowStyles.Add(new RowStyle(SizeType.AutoSize));
@@ -44,7 +41,6 @@ public sealed class PracticeForm : Form
         Controls.Add(grid);
         void Row(Control control, int index)
         {
-            control.Margin = new Padding(4, 4, 4, 12);
             control.Dock = DockStyle.Fill;
             grid.Controls.Add(control, 0, index);
             grid.SetColumnSpan(control, 2);
@@ -60,14 +56,12 @@ public sealed class PracticeForm : Form
             labels[i].AutoSize = true;
             labels[i].Anchor = AnchorStyles.Left;
             fields[i].Dock = DockStyle.Fill;
-            fields[i].Margin = new Padding(8, 8, 4, 8);
             fields[i].TextChanged += (_, _) => UpdateState();
             fields[i].KeyPress += Filter;
             grid.Controls.Add(labels[i], 0, i + 2);
             grid.Controls.Add(fields[i], 1, i + 2);
         }
-        var actions = new FlowLayoutPanel { AutoSize = true, Padding = new Padding(0, 4, 0, 0) };
-        run.Padding = browse.Padding = new Padding(12, 4, 12, 4);
+        var actions = new FlowLayoutPanel { AutoSize = true };
         actions.Controls.AddRange([run, browse]);
         Row(actions, 5);
         Row(new Label { Text = "Результат", AutoSize = true }, 6);
@@ -126,7 +120,6 @@ public sealed class PracticeForm : Form
     void Solve()
     {
         result.Clear();
-        result.ForeColor = ForeColor;
         string input = fields[0].Text;
         double N(int i) => Cylinders.Number(fields[i].Text);
         try
@@ -162,7 +155,6 @@ public sealed class PracticeForm : Form
         }
         catch (Exception ex) when (ex is ArithmeticException or FormatException or ArgumentException or IOException or UnauthorizedAccessException or NotSupportedException)
         {
-            result.ForeColor = Color.DarkRed;
             result.Text = ex.Message;
         }
     }
