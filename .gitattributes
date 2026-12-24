@@ -1,0 +1,15 @@
+* text=auto
+*.cs text eol=lf
+*.cpp text eol=lf
+*.dart text eol=lf
+*.md text eol=lf
+*.cmd text eol=crlf
+*.sln text eol=crlf
+*.txt text eol=lf
+*.png binary
+*.vsdx binary
+*.pdf binary
+*.ico binary
+*.jar binary
+*.bat text eol=crlf
+gradlew text eol=lf
