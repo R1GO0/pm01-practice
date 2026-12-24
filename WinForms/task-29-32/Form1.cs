@@ -3,7 +3,7 @@ using PM01;
 
 public sealed class Form1 : Form
 {
-    readonly Label[] labels = [new() { Text = "Аргумент x", AutoSize = true, Anchor = AnchorStyles.Left }, new() { Text = "Точность ε", AutoSize = true, Anchor = AnchorStyles.Left }];
+    readonly Label[] labels = [new() { Text = "Аргумент x", AutoSize = true, Anchor = AnchorStyles.Left }, new() { Text = "Точность epsilon", AutoSize = true, Anchor = AnchorStyles.Left }];
     readonly TextBox[] fields = [new() { Text = "1,7" }, new() { Text = "0,001" }];
     readonly TextBox result = new() { Multiline = true, ReadOnly = true,
         AccessibleName = "Результат", ScrollBars = ScrollBars.Vertical };
@@ -30,7 +30,7 @@ public sealed class Form1 : Form
             grid.SetColumnSpan(control, 2);
         }
         Row(new Label { Text = "Логарифм рядом", AutoSize = true });
-        Row(new Label { Text = "Условия для расчёта    x ≥ 1    и    0 < ε < 1", AutoSize = true });
+        Row(new Label { Text = "Условия для расчёта    x ≥ 1    и    0 < epsilon < 1", AutoSize = true });
 
         for (int i = 0; i < fields.Length; i++)
         {

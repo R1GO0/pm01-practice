@@ -59,14 +59,14 @@ t = y − 1 лежит от 0 до 0,8. Ряд начинается t − t²/2 
  27              if (Math.Abs(next - term) < epsilon)
 ~~~
 
-Для x = 1,5 первые члены 0,5, −0,125, 0,0416667. При ε = 0,2 первая разность по модулю 0,625, вторая ≈ 0,16667. Останавливаемся на третьем члене с суммой ≈ 0,41667. Это критерий по соседним членам.
+Для x = 1,5 первые члены 0,5, −0,125, 0,0416667. При epsilon = 0,2 первая разность по модулю 0,625, вторая ≈ 0,16667. Останавливаемся на третьем члене с суммой ≈ 0,41667. Это критерий по соседним членам.
 
 ### Строки 28–33
 
 ~~~text
  28                  return (sum, Math.Log(x), k + 1);
  29              term = next;
- 31          throw new ArgumentException("Превышен лимит в 5 млн членов. Увеличьте ε.");
+ 31          throw new ArgumentException("Превышен лимит в 5 млн членов. Увеличьте epsilon.");
 ~~~
 
 k + 1 учитывает уже прибавленный next. Math.Log используется только для сравнения. term обновляется после проверки, иначе next − term сразу стал бы нулём. Предел итераций защищает от слишком долгой работы.
@@ -104,7 +104,7 @@ Initialize настраивает приложение до создания о�
 
 ~~~text
   4  public sealed class Form1 : Form
-  6      readonly Label[] labels = [new() { Text = "Аргумент x", AutoSize = true, Anchor = AnchorStyles.Left }, new() { Text = "Точность ε", AutoSize = true, Anchor = AnchorStyles.Left }];
+  6      readonly Label[] labels = [new() { Text = "Аргумент x", AutoSize = true, Anchor = AnchorStyles.Left }, new() { Text = "Точность epsilon", AutoSize = true, Anchor = AnchorStyles.Left }];
   7      readonly TextBox[] fields = [new() { Text = "1,7" }, new() { Text = "0,001" }];
   8      readonly TextBox result = new() { Multiline = true, ReadOnly = true,
   9          AccessibleName = "Результат", ScrollBars = ScrollBars.Vertical };
@@ -141,7 +141,7 @@ Form1 наследует Form, sealed запрещает дальнейшее н
  29              grid.Controls.Add(control, 0, row++);
  30              grid.SetColumnSpan(control, 2);
  32          Row(new Label { Text = "Логарифм рядом", AutoSize = true });
- 33          Row(new Label { Text = "Условия для расчёта    x ≥ 1    и    0 < ε < 1", AutoSize = true });
+ 33          Row(new Label { Text = "Условия для расчёта    x ≥ 1    и    0 < epsilon < 1", AutoSize = true });
 ~~~
 
 Локальная функция Row видит grid и row из конструктора. Необязательный fill управляет высотой. row++ передаёт текущий индекс и только затем увеличивает его. SetColumnSpan позволяет заголовку или результату занять обе колонки.
