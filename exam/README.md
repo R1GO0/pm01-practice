@@ -1,5 +1,7 @@
 # ПМ.01 · 23 задания с решениями
 
+[Открыть схемы и протоколы испытаний](Practice.pdf)
+
 **[Разбор всех 23 заданий по строкам](DEFENSE.md)**
 
 В каждом задании есть исходники, объяснение алгоритма и контрольный пример в README.md. Распакуй ZIP целиком в короткую папку, например C:\Study. Нумерация системных примеров нужна для навигации и не обозначает номера билетов.
@@ -49,3 +51,35 @@
 | 13 | [Именованный канал и обмен запросом и ответом](named/README.md) | [named](named/) | Practice.sln |
 | 14 | [Локальный почтовый ящик и журнал сообщений](mailslot/README.md) | [mailslot](mailslot/) | Practice.sln |
 | 15 | [Передача массива через канал и сортировка](sort/README.md) | [sort](sort/) | Practice.sln |
+
+## Оформление практикума
+
+Для блок-схемы ориентиром служит [ГОСТ 19.701-90](https://protect.gost.ru/gost/details/0c85e066-f89e-433d-a6d3-b7f746bd0c7c). Для диаграмм моделей используется [UML 2.5.1](https://www.omg.org/spec/UML/2.5.1/About-UML). [ГОСТ 19.202-78](https://protect.gost.ru/gost/details/39373bf1-70a6-45f5-921e-790a58325275) касается программного документа «Спецификация», а [ГОСТ 19.301-79](https://protect.gost.ru/gost/details/b25e0645-091a-425b-8558-3e0c3ce37315) — программы и методики испытаний. В этом практикуме для функции и таблицы протокола принят формат преподавателя. Полный комплект ЕСПД здесь не заявлен.
+
+[Все 23 схемы и методики одним файлом](Practice.pdf)
+
+| Задание | Схема и проверка | Таблица |
+| --- | --- | --- |
+| [Массив через указатели](array/README.md) | [PDF](array/Practice.pdf) | [Протокол](array/TESTS.md) |
+| [Банковские операции нескольких потоков](bank/README.md) | [PDF](bank/Practice.pdf) | [Протокол](bank/TESTS.md) |
+| [Четыре кнопки](buttons/README.md) | [PDF](buttons/Practice.pdf) | [Протокол](buttons/TESTS.md) |
+| [Калькулятор](calc/README.md) | [PDF](calc/Practice.pdf) | [Протокол](calc/TESTS.md) |
+| [Цвета текста и фона](colors/README.md) | [PDF](colors/Practice.pdf) | [Протокол](colors/TESTS.md) |
+| [Звёздочки и копирование](copy/README.md) | [PDF](copy/Practice.pdf) | [Протокол](copy/TESTS.md) |
+| [Диалоги и секундомер](dialog/README.md) | [PDF](dialog/Practice.pdf) | [Протокол](dialog/TESTS.md) |
+| [Угадай число](guess/README.md) | [PDF](guess/Practice.pdf) | [Протокол](guess/TESTS.md) |
+| [Дублирование дескрипторов](handles/README.md) | [PDF](handles/Practice.pdf) | [Протокол](handles/TESTS.md) |
+| [Параллельное вычисление интеграла](integral/README.md) | [PDF](integral/Practice.pdf) | [Протокол](integral/TESTS.md) |
+| [Редактор списка](list/README.md) | [PDF](list/Practice.pdf) | [Протокол](list/TESTS.md) |
+| [Почтовый ящик и журнал](mailslot/README.md) | [PDF](mailslot/Practice.pdf) | [Протокол](mailslot/TESTS.md) |
+| [Именованный канал Windows](named/README.md) | [PDF](named/Practice.pdf) | [Протокол](named/TESTS.md) |
+| [Обедающие философы](philosophers/README.md) | [PDF](philosophers/Practice.pdf) | [Протокол](philosophers/TESTS.md) |
+| [Передача файла между процессами](pipe/README.md) | [PDF](pipe/Practice.pdf) | [Протокол](pipe/TESTS.md) |
+| [Конвейер обработки файла](pipeline/README.md) | [PDF](pipeline/Practice.pdf) | [Протокол](pipeline/TESTS.md) |
+| [Производитель и потребитель](queue/README.md) | [PDF](queue/Practice.pdf) | [Протокол](queue/TESTS.md) |
+| [Передача и сортировка массива](sort/README.md) | [PDF](sort/Practice.pdf) | [Протокол](sort/TESTS.md) |
+| [Перевод скорости](speed/README.md) | [PDF](speed/Practice.pdf) | [Протокол](speed/TESTS.md) |
+| [Строки, регистр и палиндром](strings/README.md) | [PDF](strings/Practice.pdf) | [Протокол](strings/TESTS.md) |
+| [Параллельная сумма массива](sum/README.md) | [PDF](sum/Practice.pdf) | [Протокол](sum/TESTS.md) |
+| [Системная информация](system/README.md) | [PDF](system/Practice.pdf) | [Протокол](system/TESTS.md) |
+| [Потоки, событие, критическая секция и барьер](threads/README.md) | [PDF](threads/Practice.pdf) | [Протокол](threads/TESTS.md) |
