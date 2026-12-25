@@ -16,7 +16,7 @@
             android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp"/>
     </LinearLayout>
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
-        <Button android:id="@+id/clear" android:text="Clear" android:textAllCaps="false"
+        <Button android:id="@+id/clear" android:textSize="12sp" android:text="Очистить" android:textAllCaps="false"
             android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp"/>
         <Button android:id="@+id/first" android:text="Тема 1" android:textAllCaps="false"
             android:textColor="@color/ink1" android:backgroundTint="@color/bg1"
