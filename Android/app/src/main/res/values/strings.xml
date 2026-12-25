@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Скобки 25</string>
+    <color name="ink1">#FFFFFF</color>
+    <color name="bg1">#174782</color>
+    <color name="ink2">#271900</color>
+    <color name="bg2">#FFDC75</color>
+</resources>
